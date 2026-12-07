@@ -131,6 +131,67 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 .top.lefty .note.start{font-size:16px;color:#fff;margin-top:22px}
 .top.lefty .note.start a{color:var(--lime);white-space:nowrap}
 .top.lefty .note.start+.note{margin-top:8px}
+
+/* visuals */
+.vnote{font-size:13.5px;color:var(--mute);font-style:italic;margin:8px 0 18px}
+.jr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 12px;counter-reset:s}
+.jr-step{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 14px 16px}
+.jr-step small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--limeText);margin-bottom:4px}
+.jr-step b{display:block;font-size:15.5px;line-height:1.25;margin-bottom:6px;color:var(--ink)}
+.jr-step span{display:block;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.jr-step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:2px;background:var(--limeText)}
+.jr-step.hot{background:#1d261b;border-color:#1d261b}
+.jr-step.hot b{color:var(--lime)}.jr-step.hot span{color:#d5dde2}.jr-step.hot small{color:#aebdc6}
+.jr-test{background:#000;color:#e5e7eb;border-radius:10px;padding:12px 16px;font-size:14.5px;margin:4px 0}
+.jr-test b{color:var(--lime)}
+@media(max-width:900px){.jr{grid-template-columns:1fr}.jr-step:not(:last-child)::after{right:auto;left:22px;top:auto;bottom:-9px;width:2px;height:8px}}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:14px 0 12px}
+.flow>div{background:var(--soft);border:1px solid var(--line);border-top:3px solid var(--lime);border-radius:10px;padding:12px 10px;text-align:center}
+.flow i{font-style:normal;display:inline-block;width:24px;height:24px;line-height:24px;border-radius:50%;background:var(--ink);color:var(--lime);font-size:12px;font-weight:800;margin-bottom:6px}
+.flow b{display:block;font-size:13.5px;line-height:1.25;color:var(--ink)}
+.flow span{display:block;font-size:12px;line-height:1.35;color:var(--mute);margin-top:4px}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mock{border:1px solid #c9ced6;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(19,32,39,.14);margin:14px 0 8px;background:#fff}
+.mock-bar{display:flex;align-items:center;gap:6px;background:#eef0f3;padding:9px 14px;border-bottom:1px solid #d9dde3}
+.mock-bar i{width:10px;height:10px;border-radius:50%;background:#c9ced6}
+.mock-bar span{margin-left:12px;background:#fff;border-radius:6px;padding:3px 12px;font-size:12px;color:#6b7280;flex:1;max-width:360px}
+.mock-page{padding:16px;display:grid;gap:12px;background:linear-gradient(#fff,#fafbfc)}
+.mk{position:relative;border:1.5px dashed #cfd5dc;border-radius:12px;padding:30px 16px 16px}
+.mk .tag{position:absolute;top:8px;left:12px;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#1d261b;background:var(--lime);padding:2px 8px;border-radius:99px;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk h5{font-size:24px;font-weight:800;margin:6px 0 6px;color:var(--ink);line-height:1.15}
+.mk h6{font-size:15px;font-weight:800;margin:4px 0 8px;color:var(--ink)}
+.mk p{font-size:14px;color:var(--mute);margin:0 0 12px}
+.mk small{font-size:12px;color:var(--mute)}
+.mk-btn{display:inline-block;background:var(--lime);color:#111;font-weight:800;font-size:13px;padding:9px 16px;border-radius:8px}
+.mk-btn.ghost{background:#fff;border:1.5px solid var(--ink)}
+.mk-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:center;background:linear-gradient(180deg,#132027,#34505f);border-style:solid;border-color:#132027}
+.mk-hero h5{color:#fff}.mk-hero p{color:#d5dde2}.mk-hero .mk-l .tag{position:static;display:inline-block;margin-bottom:4px}
+.mk-video{position:relative;aspect-ratio:16/9;border-radius:10px;background:#0b1216;border:1px solid #3b5160;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mk-video .tag{position:absolute;top:8px;left:8px}
+.mk-video small{color:#aebdc6}
+.mk-play{width:46px;height:46px;border-radius:50%;background:var(--lime);position:relative}
+.mk-play::after{content:"";position:absolute;left:18px;top:14px;border-left:14px solid #111;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.mk-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.mk-stats div{background:#000;color:#aebdc6;border-radius:8px;padding:10px;font-size:12px;text-align:center}
+.mk-stats b{display:block;color:var(--lime);font-size:18px;margin-bottom:2px}
+.mk-rows{display:grid;gap:5px;margin-bottom:8px}
+.mk-rows span{height:9px;border-radius:4px;background:#e5e7eb}
+.mk-rows span.loss{background:#f3d6d2}
+.mk-two{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;border:0;padding:0}
+.mk-two>div{position:relative;border:1.5px dashed #cfd5dc;border-radius:12px;padding:30px 16px 14px}
+.mk-stack ul,.mk-onb ol{margin:0;padding-left:18px;font-size:13.5px}
+.mk-stack li,.mk-onb li{margin-bottom:4px}
+.mk-stack s{color:#9ca3af;margin-left:6px;font-size:12px}
+.mk-plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mk-plan{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start}
+.mk-plan b{font-size:26px;color:var(--ink)}.mk-plan b small{font-size:13px;font-weight:600}
+.mk-plan.best{border:2px solid var(--ink);background:var(--soft)}
+.mk-guar{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;background:var(--soft)}
+.mk-guar b{font-size:15px;color:var(--ink)}.mk-guar span{font-size:13.5px;color:var(--mute)}
+.mk-check{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mk-fields{display:flex;gap:8px;flex:1;flex-wrap:wrap}
+.mk-fields span{flex:1;min-width:90px;border:1px solid #cfd5dc;border-radius:6px;padding:8px 10px;font-size:12.5px;color:#9ca3af;background:#fff}
+@media(max-width:760px){.mk-hero,.mk-two,.mk-plans{grid-template-columns:1fr}.mk-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mk h5{font-size:20px}.mk .tag{position:static;display:inline-block;white-space:normal;margin:0 0 8px;line-height:1.35}.mk,.mk-two>div{padding-top:14px}.mk-two{padding:0}.mk-video .tag{position:absolute;top:8px;left:8px;right:8px}.mk-video{padding-top:40px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -186,10 +247,32 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 <li><strong>Two $49 products from the same desk.</strong> The Ticker Highlight Show and Special Situations compete for the same buyer unless each has a clear role.</li>
 </ul>
 <h3>Case study: the Voz promo</h3>
-<p>The Voz promo has the strongest production on the site, and from our calls it hasn't performed. Without the funnel data, I can't say why. My working hypothesis is that the structure around the video matters more than the production, but only the data can confirm or rule that out. I'd start by breaking it down stage by stage: traffic by source, play rate, watch-through at 25, 50 and 75%, the share reaching the offer, clicks to the order form, conversion and the plan mix, then refunds and first renewals. The biggest drop between two stages shows where to look first. On the page itself, a few things are worth testing: no way to act until the end, no written version, no exit offer, and testimonials that pull against the honest proof already in the video.</p>
+<p>The Voz promo has the strongest production on the site, and from our calls it hasn't performed. Without the funnel data, I can't say why. My working hypothesis is that the structure around the video matters more than the production, but only the data can confirm or rule that out. I'd break it down stage by stage:</p>
+<div class="flow" role="img" aria-label="Seven funnel stages to measure, in order">
+<div><i>1</i><b>Traffic</b><span>By source</span></div>
+<div><i>2</i><b>Video starts</b><span>Play rate</span></div>
+<div><i>3</i><b>Watch&#8209;through</b><span>25, 50 and 75%</span></div>
+<div><i>4</i><b>Offer exposure</b><span>Who reaches the offer</span></div>
+<div><i>5</i><b>CTA clicks</b><span>To the order form</span></div>
+<div><i>6</i><b>Orders</b><span>Conversion and plan mix</span></div>
+<div><i>7</i><b>After purchase</b><span>Refunds, first renewals</span></div>
+</div>
+<div class="jr-test"><b>The takeaway:</b> find the largest point of friction, then test the page, offer or creative responsible for it.</div>
+
+<p>On the page itself, a few things are worth testing: no way to act until the end, no written version, no exit offer, and testimonials that pull against the honest proof already in the video.</p>
 </section><section class="sec"><p class="kicker">Part 2</p><h2 id="priorities">What I'd do: three growth priorities</h2>
 <p>For each one: what I observed, the opportunity I see, what I'd test first, and the result that would tell us to scale it. Some of this came straight from our conversations, like 0DTE as a potential flagship. Some is my read from the findings above, and I'd check it against the team's numbers and roadmap before committing.</p>
 <h3>1. Clarify the customer journey</h3>
+<div class="jr" role="img" aria-label="Proposed customer journey: free content, $49 entry offers, a flagship service such as 0DTE, core services, premium products">
+<div class="jr-step"><small>Step 1</small><b>Free content</b><span>Build trust and learn which traders each reader follows</span></div>
+<div class="jr-step"><small>Step 2</small><b>$49 entry offers</b><span>Turn prospects into paying customers</span></div>
+<div class="jr-step hot"><small>Step 3</small><b>Flagship: 0DTE</b><span>Introduce customers to a core paid offering</span></div>
+<div class="jr-step"><small>Step 4</small><b>Core services</b><span>Match each customer to the right analyst and strategy</span></div>
+<div class="jr-step"><small>Step 5</small><b>Premium</b><span>Expand customer value with higher-tier offers</span></div>
+</div>
+<div class="jr-test"><b>First test:</b> tag Ticker Highlight Show picks by trader, and use engagement and trade closeouts to introduce the relevant analyst's paid service.</div>
+<p class="vnote">A proposed path, not a required sequence. Some customers will go straight to a core service.</p>
+
 <dl class="spec">
 <dt>Observed</dt><dd>Option Pit sells more than a dozen services across its traders, alongside free newsletters and two $49 products that feature the whole desk, but I don't yet see a defined path between them. On our calls, 0DTE came up as the main focus. The Ticker Highlight Show already puts all five traders in front of a buyer for $49, with a public record of every trade.</dd>
 <dt>Opportunity</dt><dd><ul>
@@ -215,6 +298,20 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 <dt>Scale if</dt><dd>Order-form conversion rises without a rise in refunds, and month-two retention improves on the product with onboarding. Then roll out product by product.</dd>
 <dt>To confirm first</dt><dd>Current conversion, refund and renewal rates by product, and how compliance review works today.</dd>
 </dl>
+
+<h4>What the template could look like</h4>
+<div class="mock" role="img" aria-label="Illustrative order page wireframe for 0DTE, with each section labeled by the existing Option Pit page it builds on">
+<div class="mock-bar"><i></i><i></i><i></i><span>optionpit.com/0dte</span></div>
+<div class="mock-page">
+<div class="mk mk-hero"><div class="mk-l"><em class="tag">Headline built on the record, not a promise</em><h5>Trade 0DTE with Mark Sebastian</h5><p>One approach to options that expire today, on SPX and XSP, with every trade and every loss on the record.</p><span class="mk-btn">See the plans</span></div><div class="mk-video"><em class="tag">Builds on: Game Plan's opening video</em><div class="mk-play"></div><small>Two-minute video from Mark</small></div></div>
+<div class="mk mk-record"><em class="tag">Builds on: the Ticker Highlight Show record and Ceres Club stat tiles</em><div class="mk-stats"><div><b>XX</b>Trades closed</div><div><b>XX%</b>Win rate</div><div><b>X days</b>Average hold</div><div><b>All</b>Losses shown</div></div><div class="mk-rows"><span></span><span></span><span class="loss"></span><span></span></div><small>Verified figures with period, sample size and losses. Hypotheticals labeled.</small></div>
+<div class="mk mk-two"><div class="mk-stack"><em class="tag">Builds on: Ripzone's priced value stack</em><h6>Everything included</h6><ul><li>Cash Zone trade alerts <s>$ value</s></li><li>Daily live charting with Licia <s>$ value</s></li><li>24/7 member chatroom <s>$ value</s></li><li>Live portfolio of all positions <s>$ value</s></li><li>Cash Zone tutorials <s>$ value</s></li></ul></div><div class="mk-onb"><em class="tag">Builds on: Weekly Profit Cycles onboarding</em><h6>Your first week</h6><ol><li>New-member session</li><li>Getting-started class</li><li>Your first trade, alongside Mark</li></ol></div></div>
+<div class="mk mk-plans"><em class="tag">Builds on: 0DTE and Weekly Profit Cycles plan options</em><div class="mk-plan"><h6>Monthly</h6><b>$299<small>/mo</small></b><span class="mk-btn ghost">Choose monthly</span></div><div class="mk-plan best"><h6>Annual</h6><b>$2,999<small>/yr</small></b><small>Saves $589 vs. monthly, plus direct access to Mark and Licia</small><span class="mk-btn">Choose annual</span></div></div>
+<div class="mk mk-guar"><em class="tag">One guarantee, written into the checkout terms</em><b>14-day money-back guarantee</b><span>Stated the same way on every page and at checkout.</span></div>
+<div class="mk mk-check"><em class="tag">Builds on: Option Shopper's short checkout</em><div class="mk-fields"><span>Name</span><span>Email</span><span>Payment</span></div><span class="mk-btn">Join 0DTE</span></div>
+</div>
+</div>
+<p class="vnote">Illustrative concept based on existing Option Pit assets. Final copy, performance claims, pricing and guarantee language would require validation.</p>
 
 <h3>3. Build a repeatable media and marketing engine</h3>
 <dl class="spec">
@@ -327,5 +424,5 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 <dt>Selected work</dt><dd><div class="work"><a class="w" href="https://www.youtube.com/watch?v=Yy0mt6jxmUc" target="_blank" rel="noopener"><img src="work/kaplan.jpg" alt="" loading="lazy"><span>Exclusive Interview with Thomas Kaplan</span></a><a class="w" href="https://www.youtube.com/watch?v=Ma8kCgbO-Xk" target="_blank" rel="noopener"><img src="work/celente.jpg" alt="" loading="lazy"><span>Surviving the Next Big Crisis in America</span></a></div></dd>
 <dt>Results</dt><dd>From 2022 to 2023, our YouTube video ads drove webinar registrations and sales conversions, at times becoming the leading sales source for individual campaigns. The campaigns were associated with approximately $1.5 million in year-over-year sales growth.</dd>
 <dt>How it applies here</dt><dd>A repeatable production workflow with on-camera talent, and video that drives webinar signups and sales: the segment producer and webinar engine in Priority 3.</dd>
-</dl></section><p class="closing">I'm happy to walk through the supporting analysis and the metrics I'd use to evaluate these opportunities.</p></main>
+</dl></section></main>
 </body></html>
