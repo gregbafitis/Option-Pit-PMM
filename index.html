@@ -211,6 +211,21 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 .br-arrow.split::before{content:"";position:absolute;right:-4px;bottom:-7px;border-left:8px solid var(--limeText);border-top:6px solid transparent;border-bottom:6px solid transparent}
 .br-arrow.split{margin-left:0;border-left:0;background:linear-gradient(var(--limeText),var(--limeText)) left center/14px 2px no-repeat}
 @media(max-width:820px){.br-fork{width:2px;height:22px;margin:4px auto;background:var(--limeText)}.br-fork path{display:none}.br{grid-template-columns:1fr}.br-arrow{width:2px;height:22px;margin:4px auto}.br-arrow::after{right:-5px;top:auto;bottom:-4px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--limeText);border-bottom:0}.br-arrow.split{width:2px;height:22px;border:0;background:var(--limeText);margin:4px auto}.br-arrow.split::before{display:none}.br-arrow.split::after{right:-5px;top:auto;bottom:-4px}}
+.leads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 6px}
+.leads>div{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--lime);border-radius:10px;padding:12px 16px}
+.leads small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--limeText);margin-bottom:4px}
+.leads q{display:block;font-size:15px;font-weight:600;line-height:1.45;color:var(--ink);quotes:"\201C" "\201D"}
+.hub{margin:12px 0 10px}
+.hub-src{background:#1d261b;color:#d5dde2;border-radius:12px;padding:14px 18px;text-align:center;position:relative;margin-bottom:22px}
+.hub-src small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#aebdc6}
+.hub-src b{display:block;color:var(--lime);font-size:17px}
+.hub-src span{font-size:13.5px}
+.hub-src::after{content:"";position:absolute;left:50%;bottom:-22px;width:2px;height:22px;background:var(--limeText)}
+.hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:2px solid var(--limeText);padding-top:14px}
+.hub-grid>div{background:var(--soft);border:1px solid var(--line);border-top:3px solid var(--lime);border-radius:10px;padding:12px 14px}
+.hub-grid b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+.hub-grid span{display:block;font-size:13.5px;line-height:1.45;color:var(--mute)}
+@media(max-width:820px){.leads,.hub-grid{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -266,7 +281,15 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 <li><strong>Two $49 products from the same desk.</strong> The Ticker Highlight Show and Special Situations compete for the same buyer unless each has a clear role.</li>
 </ul>
 <h3>Case study: the Voz promo</h3>
-<p>The Voz promo has the strongest production on the site, and from our calls it hasn't performed. Without the funnel data, I can't say why. My working hypothesis is that the structure around the video matters more than the production, but only the data can confirm or rule that out. I'd break it down stage by stage:</p>
+<p>The Voz promo has the strongest production on the site, and from our calls it hasn't performed. Without the funnel data, I can't say why. My working hypothesis is that the structure around the video matters more than the production, but only the data can confirm or rule that out.</p>
+<h4>What's working</h4>
+<ul>
+<li><strong>Production:</strong> shot on location rather than behind a desk, with Olivia walking toward camera, B-roll, polished lower-thirds, animations and burned-in captions. The landing page is clean, and the thumbnail makes you want to press play.</li>
+<li><strong>A story lead:</strong> Olivia lost a high-paying job to AI, and the promo takes her from fearing it to profiting from it.</li>
+<li><strong>Structure and education:</strong> it relates to the viewer, builds curiosity with a question, and uses visuals to make high-level concepts easy to grasp.</li>
+<li><strong>Community proof:</strong> her livestream and chat, with members posting in real time.</li>
+</ul>
+<h4>Where I'd look first</h4>
 <div class="flow" role="img" aria-label="Seven funnel stages to measure, in order">
 <div><i>1</i><b>Traffic</b><span>By source</span></div>
 <div><i>2</i><b>Video starts</b><span>Play rate</span></div>
@@ -276,9 +299,60 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 <div><i>6</i><b>Orders</b><span>Conversion and plan mix</span></div>
 <div><i>7</i><b>After purchase</b><span>Refunds, first renewals</span></div>
 </div>
+
 <div class="jr-test"><b>The takeaway:</b> find the largest point of friction, then test the page, offer or creative responsible for it.</div>
 
-<p>On the page itself, a few things are worth testing: no way to act until the end, no written version, no exit offer, and testimonials that pull against the honest proof already in the video.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>What I observed</th>
+<th>What I'd test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No way to act until the end; by the "Today we'll discuss this" slide, a viewer is ready for price and details</td>
+<td>A button that appears once the offer is introduced, plus a "skip to the offer" option</td>
+</tr>
+<tr>
+<td>No written version</td>
+<td>A text sales letter on the same page for readers who won't watch</td>
+</tr>
+<tr>
+<td>No exit offer</td>
+<td>A free newsletter or a shorter cut for visitors who leave</td>
+</tr>
+<tr>
+<td>Income-style testimonials ("$4,599 in deposits") alongside honest proof in the same video</td>
+<td>Lead with the verified proof the promo already shows, with compliance approval</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Get more from a promo that's already paid for</h4>
+<p>The production is the expensive part, and it's done. The cheapest gains come from testing new openings and cutting the same footage into assets for every channel.</p>
+<p><strong>Leads to test.</strong> The first 60 to 90 seconds can change while the rest of the video stays the same:</p>
+<div class="leads">
+<div><small>Promise lead</small><q>If just two minutes of your morning could add six figures to your net worth every year, would you do it?</q></div>
+<div><small>Proof lead</small><q>While the S&amp;P moved less than 1% on the day, we made 90% in 25 minutes.</q></div>
+<div><small>Proclamation lead</small><q>One of the greatest wealth generators Wall Street has ever seen.</q></div>
+<div><small>Big-idea lead</small><q>We're past getting in on the ground floor of AI. Now we need AI to use AI.</q></div>
+</div>
+<p class="vnote">Draft leads for testing. Any performance claim would need verification and compliance approval before use.</p>
+
+<p><strong>Breakouts by channel.</strong> One promo becomes a set of assets, each built for where it runs:</p>
+<div class="hub" role="img" aria-label="One full promo broken out into six assets by channel">
+<div class="hub-src"><small>Source</small><b>The full Voz promo</b><span>Already shot, edited and approved</span></div>
+<div class="hub-grid">
+<div><b>Paid social</b><span>60 to 90 second cuts, one per lead, for Facebook and Instagram</span></div>
+<div><b>YouTube ads</b><span>The strongest lead as a pre-roll ad, retargeting site visitors</span></div>
+<div><b>Short-form</b><span>Single moments from the story for Shorts and Reels</span></div>
+<div><b>Email</b><span>The written version as a sales letter, plus a teaser clip</span></div>
+<div><b>Order page</b><span>A two-minute cut at the top of the Game Plan order form</span></div>
+<div><b>Template</b><span>Its look and structure as the standard for future promos</span></div>
+</div>
+</div>
+
+<p><strong>How I'd measure it:</strong> cost per lead and conversion by lead and by channel, then revenue from the breakouts against the cost of cutting them.</p>
 </section><section class="sec"><p class="kicker">Part 2</p><h2 id="priorities">What I'd do: three growth priorities</h2>
 <p>For each one: what I observed, the opportunity I see, what I'd test first, and the result that would tell us to scale it. Some of this came straight from our conversations, like the focus on 0DTE. Some is my read from the findings above, and I'd check it against the team's numbers and roadmap before committing.</p>
 <h3>1. Create clearer paths between products</h3>
