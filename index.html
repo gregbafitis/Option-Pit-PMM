@@ -196,6 +196,21 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 .see li{transition:border-color .2s,box-shadow .2s}
 .see li:hover{border-color:rgba(199,214,68,.55);box-shadow:0 0 22px rgba(199,214,68,.25)}
 @media(prefers-reduced-motion:reduce){.see li{transition:none}}
+.br{display:grid;grid-template-columns:1fr 40px 1fr 40px 1.2fr;align-items:center;margin:14px 0 8px}
+.br-node{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.br-node small{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--limeText);margin-bottom:4px}
+.br-node b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+.br-node span{display:block;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.br-node.hot{background:#1d261b;border-color:#1d261b}.br-node.hot b{color:var(--lime)}.br-node.hot span{color:#d5dde2}.br-node.hot small{color:#aebdc6}
+.br-paths{display:grid;gap:10px}
+.br-arrow{height:2px;background:var(--limeText);position:relative;margin:0 6px}
+.br-arrow::after{content:"";position:absolute;right:-2px;top:-5px;border-left:8px solid var(--limeText);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.br-fork{width:40px;height:100%;align-self:stretch;display:block}
+.br-arrow.split{height:58px;background:none;border-left:2px solid var(--limeText);border-top:2px solid var(--limeText);border-bottom:2px solid var(--limeText);border-radius:0;margin-left:18px}
+.br-arrow.split::after{top:-7px;right:-4px}
+.br-arrow.split::before{content:"";position:absolute;right:-4px;bottom:-7px;border-left:8px solid var(--limeText);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.br-arrow.split{margin-left:0;border-left:0;background:linear-gradient(var(--limeText),var(--limeText)) left center/14px 2px no-repeat}
+@media(max-width:820px){.br-fork{width:2px;height:22px;margin:4px auto;background:var(--limeText)}.br-fork path{display:none}.br{grid-template-columns:1fr}.br-arrow{width:2px;height:22px;margin:4px auto}.br-arrow::after{right:-5px;top:auto;bottom:-4px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--limeText);border-bottom:0}.br-arrow.split{width:2px;height:22px;border:0;background:var(--limeText);margin:4px auto}.br-arrow.split::before{display:none}.br-arrow.split::after{right:-5px;top:auto;bottom:-4px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -267,25 +282,27 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 </section><section class="sec"><p class="kicker">Part 2</p><h2 id="priorities">What I'd do: three growth priorities</h2>
 <p>For each one: what I observed, the opportunity I see, what I'd test first, and the result that would tell us to scale it. Some of this came straight from our conversations, like the focus on 0DTE. Some is my read from the findings above, and I'd check it against the team's numbers and roadmap before committing.</p>
 <h3>1. Create clearer paths between products</h3>
-<div class="jr" role="img" aria-label="Proposed product paths: free content, entry offers, a trader's paid service, more from that trader, premium">
-<div class="jr-step"><small>Step 1</small><b>Free content</b><span>Newsletters and shows reveal which traders each reader follows</span></div>
-<div class="jr-step"><small>Step 2</small><b>Entry offers</b><span>Lower-priced products, such as the Ticker Highlight Show as a potential entry point</span></div>
-<div class="jr-step hot"><small>Step 3</small><b>A trader's service</b><span>The paid service tied to the trader or strategy they follow</span></div>
-<div class="jr-step"><small>Step 4</small><b>More from that trader</b><span>For example, from one of Mark's services to another</span></div>
-<div class="jr-step"><small>Step 5</small><b>Premium</b><span>Higher-tier offers for the most engaged customers</span></div>
+<div class="br" role="img" aria-label="Product paths that branch by customer interest: free content leads to customer interest in a trader, strategy or trading style, which leads to that trader's services, such as Mark's services or other traders' services">
+<div class="br-node"><small>Start</small><b>Free content</b><span>Newsletters · Shows · Analyst content</span></div>
+<div class="br-arrow" aria-hidden="true"></div>
+<div class="br-node"><small>Signal</small><b>Customer interest</b><span>Trader · Strategy · Trading style</span></div>
+<svg class="br-fork" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H16 M16 25 V75 M16 25 H40 M16 75 H40" fill="none" stroke="#6f7d12" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+<div class="br-paths">
+<div class="br-node hot"><small>Path</small><b>Mark's services</b><span>0DTE, then other Mark services</span></div>
+<div class="br-node"><small>Path</small><b>Other traders</b><span>Relevant services based on interest</span></div>
 </div>
-<div class="jr-test"><b>First test:</b> introduce a relevant paid service at a touchpoint customers already see, based on the trader they follow.</div>
-<p class="vnote">Proposed paths, not a required sequence. Paths may run by trader, and some customers will go straight to a paid service.</p>
+</div>
+<p class="vnote">Potential entry offers, including the Ticker Highlight Show, could introduce customers to multiple traders along the way.</p>
 
 <dl class="spec">
 <dt>Observed</dt><dd>Option Pit has several entry points, including free newsletters and lower-priced products, alongside a broad lineup of paid services. There's an opportunity to make the next step for customers more intentional, based on the traders, strategies and content they're already engaging with.</dd>
 <dt>Opportunity</dt><dd><ul>
 <li><b>Connect free content to paid services.</b> Make it easier for newsletter readers and show audiences to discover the paid service associated with the trader or strategy they follow.</li>
 <li><b>Build paths between paid products.</b> A customer interested in Mark's approach might move from one Mark service to another, while someone following Licia might have a different progression.</li>
-<li><b>Evaluate the Ticker Highlight Show as a potential entry point.</b> It brings multiple traders together at an accessible price, which could make it a useful introduction to the broader lineup. I'd want to understand how the team views its role, how it fits alongside Special Situations, and whether the economics justify putting more resources behind it.</li>
+<li><b>Evaluate the Ticker Highlight Show as a potential entry point.</b> It brings multiple traders together at a relatively low price point, which could make it a useful introduction to the broader lineup. I'd want to understand how the team views its role, how it fits alongside Special Situations, and whether the economics justify putting more resources behind it.</li>
 <li><b>Clarify the role of 0DTE.</b> Based on our conversations, it appears to be an important growth opportunity. I'd want to understand how it fits into the broader product lineup and each customer's progression.</li>
 </ul></dd>
-<dt>First test</dt><dd>Identify an existing customer touchpoint where a relevant paid service could be introduced based on the trader or strategy a customer is already following. For example, a Ticker Highlight Show trade update could link to the service associated with that trade. I'd validate the messaging and audience before testing it.</dd>
+<dt>First test</dt><dd>Start with an existing email or trade update. Where a customer has engaged with a particular trader's call, introduce that trader's related paid service with a relevant link. For example, a Ticker Highlight Show trade update could point to the service associated with that trade. Track clicks, purchases and subsequent upgrades.</dd>
 <dt>Scale if</dt><dd>More customers move from an initial product into relevant paid services, and the data shows which product combinations and customer paths generate the strongest long-term value.</dd>
 </dl>
 
@@ -332,7 +349,7 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 </section><section class="sec"><p class="kicker">Part 3</p><h2 id="plan">How I'd start: the first 90 days</h2>
 <div class="cards3">
 <div><small>Days 1 to 30</small><h4>Learn the business and fix the leaks</h4><p>Validate the product lineup, current metrics, customer segments, marketing calendar and team workflow. Identify and prioritize urgent checkout, offer and lead-capture issues. Establish a baseline for every product.</p></div>
-<div><small>Days 31 to 60</small><h4>Launch the first tests</h4><p>Run the 0DTE order form test and a first cross-product test. Apply the Voz findings to a new promotional test. Establish a repeatable campaign and production workflow with the analysts.</p></div>
+<div><small>Days 31 to 60</small><h4>Launch the first tests</h4><p>Run the 0DTE order form test and a first cross-product promotion test, using an existing customer touchpoint. Apply the Voz findings to a new promotional test. Establish a repeatable campaign and production workflow with the analysts.</p></div>
 <div><small>Days 61 to 90</small><h4>Scale what works, plan the next quarter</h4><p>Review the results, expand the tests that worked, write the messaging and campaign plan for each product, and build next quarter's roadmap with the team.</p></div>
 </div>
 
