@@ -226,6 +226,7 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 .hub-grid b{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
 .hub-grid span{display:block;font-size:13.5px;line-height:1.45;color:var(--mute)}
 @media(max-width:820px){.leads,.hub-grid{grid-template-columns:1fr}}
+.mk-stats div.solo{display:flex;align-items:center;justify-content:center}.mk-stats div.solo b{font-size:15px;margin:0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head><body>
@@ -353,7 +354,7 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 <div class="br" role="img" aria-label="Product paths that branch by customer interest: free content leads to customer interest in a trader, strategy or trading style, which leads to that trader's services, such as Mark's services or other traders' services">
 <div class="br-node"><small>Start</small><b>Free content</b><span>Newsletters · Shows · Analyst content</span></div>
 <div class="br-arrow" aria-hidden="true"></div>
-<div class="br-node"><small>Signal</small><b>Customer interest</b><span>Trader · Strategy · Trading style</span></div>
+<div class="br-node"><small>Signal</small><b>Customer interest</b><span>Trader · Strategy · Trading style · Entry offer</span></div>
 <svg class="br-fork" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 H16 M16 25 V75 M16 25 H40 M16 75 H40" fill="none" stroke="#6f7d12" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
 <div class="br-paths">
 <div class="br-node hot"><small>Path</small><b>Mark's services</b><span>0DTE, then other Mark services</span></div>
@@ -392,8 +393,8 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 <div class="mock-bar"><i></i><i></i><i></i><span>optionpit.com/0dte</span></div>
 <div class="mock-page">
 <div class="mk mk-hero"><div class="mk-l"><em class="tag">Headline and positioning</em><h5>Trade 0DTE with Mark Sebastian</h5><p>[Approved one-line description of the service and its edge]</p><span class="mk-btn">See the plans</span></div><div class="mk-video"><em class="tag">Builds on: Game Plan's opening video</em><div class="mk-play"></div><small>Two-minute video from Mark</small></div></div>
-<div class="mk mk-record"><em class="tag">Builds on: the Ticker Highlight Show record and Ceres Club stat tiles</em><div class="mk-stats"><div><b>XX</b>Trades closed</div><div><b>XX%</b>Win rate</div><div><b>X days</b>Average hold</div><div><b>All</b>Losses shown</div></div><div class="mk-rows"><span></span><span></span><span class="loss"></span><span></span></div><small>Verified figures with period, sample size and losses. Hypotheticals labeled.</small></div>
-<div class="mk mk-two"><div class="mk-stack"><em class="tag">Builds on: Ripzone's priced value stack</em><h6>Everything included</h6><ul><li>[Confirmed product deliverable] <s>[value]</s></li><li>[Confirmed product deliverable] <s>[value]</s></li><li>[Confirmed product deliverable] <s>[value]</s></li><li>[Confirmed product deliverable] <s>[value]</s></li></ul></div><div class="mk-onb"><em class="tag">Builds on: Weekly Profit Cycles onboarding</em><h6>Your first week</h6><ol><li>New-member session</li><li>Getting-started class</li><li>First trade walkthrough</li></ol></div></div>
+<div class="mk mk-record"><em class="tag">Builds on: the Ticker Highlight Show record and Ceres Club stat tiles</em><div class="mk-stats"><div><b>XX</b>Trades closed</div><div><b>XX%</b>Win rate</div><div><b>X days</b>Average hold</div><div class="solo"><b>Losses included</b></div></div><div class="mk-rows"><span></span><span></span><span class="loss"></span><span></span></div><small>Verified figures with period, sample size and losses. Hypotheticals labeled.</small></div>
+<div class="mk mk-two"><div class="mk-stack"><em class="tag">Builds on: Ripzone's priced value stack</em><h6>What membership includes</h6><ul><li>[Confirmed product deliverable] <s>[value]</s></li><li>[Confirmed product deliverable] <s>[value]</s></li><li>[Confirmed product deliverable] <s>[value]</s></li><li>[Confirmed product deliverable] <s>[value]</s></li></ul></div><div class="mk-onb"><em class="tag">Builds on: Weekly Profit Cycles onboarding</em><h6>New-member onboarding</h6><ol><li>[Confirmed onboarding step]</li><li>[Confirmed onboarding step]</li><li>[Confirmed onboarding step]</li></ol></div></div>
 <div class="mk mk-plans"><em class="tag">Builds on: 0DTE and Weekly Profit Cycles plan options</em><div class="mk-plan"><h6>Monthly</h6><b class="ph">[Validated monthly price]</b><span class="mk-btn ghost">Choose monthly</span></div><div class="mk-plan best"><h6>Annual</h6><b class="ph">[Validated annual price]</b><small>[Savings vs. monthly] and [verified member benefit]</small><span class="mk-btn">Choose annual</span></div></div>
 <div class="mk mk-guar"><em class="tag">Guarantee language, consistent with checkout</em><b>[Approved guarantee and terms]</b><span>Stated consistently on the page and at checkout, aligned with the offer's actual terms.</span></div>
 <div class="mk mk-check"><em class="tag">Builds on: Option Shopper's short checkout</em><div class="mk-fields"><span>Name</span><span>Email</span><span>Payment</span></div><span class="mk-btn">Join 0DTE</span></div>
@@ -450,7 +451,7 @@ details.more>summary:focus-visible{outline:2px solid var(--limeText);outline-off
 </tr>
 <tr>
 <td>Economics</td>
-<td>Revenue by franchise, customer lifetime value (LTV) against customer acquisition cost (CAC), payback period</td>
+<td>Revenue by product line and trader, customer lifetime value (LTV) against customer acquisition cost (CAC), payback period</td>
 </tr>
 </tbody>
 </table></div>
